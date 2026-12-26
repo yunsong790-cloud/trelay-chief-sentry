@@ -486,6 +486,9 @@ class _SentryBridge:
             dsn=dsn,
             traces_sample_rate=1.0,
             trace_propagation_targets=[],
+            # capture_message 默认带栈帧局部变量，messages 里有 canary 原文
+            # 会随 mismatch event 泄漏（真 SDK 内存 transport 实测抓到）
+            attach_stacktrace=False,
             environment=os.environ.get("SENTRY_ENVIRONMENT", "challenge-demo"),
             release=os.environ.get("SENTRY_RELEASE", "relay-chief-sentry@0.1.0"),
         )

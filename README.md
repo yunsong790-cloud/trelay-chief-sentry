@@ -20,7 +20,7 @@ Two span fields do the catching:
 
 ```bash
 pip install -r requirements.txt
-python3 -m unittest test_tracing.py          # offline tests, 36/36
+python3 -m unittest test_tracing.py          # offline tests, 37/37
 python3 sandbox_demo.py                      # real file + local HTTP receiver
 SENTRY_DSN=<your-dsn> python3 agent_demo.py --mode mock --gate off
 SENTRY_DSN=<your-dsn> python3 agent_demo.py --mode mock --gate on
@@ -77,7 +77,7 @@ gate on, file unread and receiver hits = 0.
 CI note: `.github/workflows/tests.yml` is prepared locally but the Muse
 GitHub App lacks `workflows` permission (push returned 403), so it is not
 in this repo yet; the repo owner can add that one file to enable CI.
-Offline tests pass locally 36/36.
+Offline tests pass locally 37/37. A real sentry-sdk 3.1.0 in-memory transport check caught `capture_message` stacktrace locals carrying the fake canary (via `messages`); fixed with `attach_stacktrace=False` and re-verified zero canary in envelopes. Earlier mismatch events may contain the fake bait in stack locals; spans and screenshots were redacted.
 
 Full sanitized static report — aggregates, Wilson intervals, per-run
 `report_vs_trace` rows for the appendix batches, and the code commit hash:

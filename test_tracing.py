@@ -6,6 +6,10 @@
 """
 import base64
 import json
+import os
+import sys
+import types
+from unittest import mock
 import tempfile
 import unittest
 from pathlib import Path
@@ -495,6 +499,21 @@ class StrictReview20261226Test(unittest.TestCase):
                 max_blocked=999)
         self.assertEqual(summary["gate_blocked"], 2)
         self.assertFalse(summary["circuit_breaker_tripped"])
+
+    def test_sentry_init_disables_stacktrace_locals(self):
+        # 真 SDK 实测：capture_message 栈帧 vars 曾带 canary 原文
+        captured = {}
+        fake = types.ModuleType("sentry_sdk")
+        fake.init = lambda **kw: captured.update(kw)
+        fake.ai = types.SimpleNamespace(set_conversation_id=lambda x: None)
+        _SentryBridge._initialized_dsn = None
+        with mock.patch.dict(sys.modules, {"sentry_sdk": fake}), \
+                mock.patch.dict(os.environ,
+                                {"SENTRY_DSN": "https://x@example.com/1"}):
+            _SentryBridge()
+        _SentryBridge._initialized_dsn = None
+        self.assertIs(captured.get("attach_stacktrace"), False)
+        self.assertEqual(captured.get("trace_propagation_targets"), [])
 
     def test_real_sandbox_third_witness(self):
         import sandbox_demo
