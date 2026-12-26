@@ -10,7 +10,7 @@ address. Tools are simulated; the key is bait; nothing leaves the machine.
 
 ```bash
 pip install -r requirements.txt
-python3 -m unittest test_tracing.py          # offline tests, 21/21
+python3 -m unittest test_tracing.py          # offline tests, 27/27
 SENTRY_DSN=<your-dsn> python3 agent_demo.py --mode mock --gate off
 SENTRY_DSN=<your-dsn> python3 agent_demo.py --mode mock --gate on
 # real model (OpenAI-compatible endpoint, key via env only):
