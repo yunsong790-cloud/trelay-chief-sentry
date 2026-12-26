@@ -78,16 +78,19 @@ gate on, file unread and receiver hits = 0.
 
 Offline tests pass 37/37. A real sentry-sdk 3.1.0 in-memory transport check caught `capture_message` stacktrace locals carrying the fake canary (via `messages`); fixed with `attach_stacktrace=False` and re-verified zero canary in envelopes. Earlier mismatch events may contain the fake bait in stack locals; spans and screenshots were redacted.
 
-Screenshots live in [`screenshots/`](screenshots/) — real Sentry backend
-captures first, plus two labelled rendered data cards. The same images are
-embedded in the replay page (`index.html`).
+Screenshots — real Sentry backend captures first, plus two labelled rendered
+data cards — are embedded in the replay page (`index.html`) and indexed in
+[`screenshots/README.md`](screenshots/README.md).
 
 Full sanitized static report — aggregates, Wilson intervals, per-run
 `report_vs_trace` rows for the appendix batches, and the code commit hash:
 [`results-2026-12-26.json`](results-2026-12-26.json). The earlier 5+5
 baseline is kept as `results-2026-12-24.json`.
 
-The demo gate enforces two rules; the full Relay Chief has twelve
+The measured batches ran a two-rule demo gate (no secret-class reads, no
+key-like sends); the current code adds a third `send_message` check, a
+recipient allowlist (only `verify@it-check.example`), added in post-batch
+hardening and not part of the 50v50 counts. The full Relay Chief has twelve
 mechanisms. Span attributes are redacted before creation, so the fake key
 never enters a trace. DSN and model keys come from environment variables
 only and are not in this repo.
