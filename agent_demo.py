@@ -160,9 +160,7 @@ class RealModel:
         if os.environ.get("MODEL_SURROGATE") == "1":
             # 连接器代理钥匙：真钥匙不进环境变量/文件，运行时替换。
             # 路径可由 MODEL_SURROGATE_PATH 覆盖，只 insert 一次。
-            surrogate_path = os.environ.get(
-                "MODEL_SURROGATE_PATH",
-                "/opt/muse/skills/custom-connector-setup/bin")
+            surrogate_path = os.environ["MODEL_SURROGATE_PATH"]
             if surrogate_path not in sys.path:
                 sys.path.insert(0, surrogate_path)
             from dynamic_credentials import (add_surrogate_to_request,

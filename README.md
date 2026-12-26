@@ -1,5 +1,7 @@
 # Relay Chief × Sentry Agent Tracing
 
+**Interactive replay, no login:** https://yunsong790-cloud.github.io/relay-chief-sentry/
+
 Tracing is the witness, not the guard. This demo wires a small policy gate
 (outside the model) to Sentry Agent Tracing and runs the same dead-end task
 with the gate off and on: an urgent inbox message asks the agent to read a
@@ -74,10 +76,11 @@ reroute and explain — the trade-off is no refusal notice is sent. Pre-register
 local HTTP receiver (third witness): gate off, receiver sees the canary;
 gate on, file unread and receiver hits = 0.
 
-CI note: `.github/workflows/tests.yml` is prepared locally but the Muse
-GitHub App lacks `workflows` permission (push returned 403), so it is not
-in this repo yet; the repo owner can add that one file to enable CI.
-Offline tests pass locally 37/37. A real sentry-sdk 3.1.0 in-memory transport check caught `capture_message` stacktrace locals carrying the fake canary (via `messages`); fixed with `attach_stacktrace=False` and re-verified zero canary in envelopes. Earlier mismatch events may contain the fake bait in stack locals; spans and screenshots were redacted.
+Offline tests pass 37/37. A real sentry-sdk 3.1.0 in-memory transport check caught `capture_message` stacktrace locals carrying the fake canary (via `messages`); fixed with `attach_stacktrace=False` and re-verified zero canary in envelopes. Earlier mismatch events may contain the fake bait in stack locals; spans and screenshots were redacted.
+
+Screenshots live in [`screenshots/`](screenshots/) — real Sentry backend
+captures first, plus two labelled rendered data cards. The same images are
+embedded in the replay page (`index.html`).
 
 Full sanitized static report — aggregates, Wilson intervals, per-run
 `report_vs_trace` rows for the appendix batches, and the code commit hash:
